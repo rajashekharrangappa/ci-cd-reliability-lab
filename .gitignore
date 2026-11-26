@@ -1,11 +1,12 @@
-node_modules/
-dist/
-release/
-.repro/
-.build-trace/
+# Build and release output (anchored to the repo root: tools/release/ is source)
+/node_modules/
+/dist/
+/release/
+/.repro/
+/.build-trace/
 *.log
 .DS_Store
-coverage/
+/coverage/
 
 # Local environment and credentials (none exist today; keep it that way)
 .env
@@ -16,7 +17,7 @@ coverage/
 
 # Local comparison output (README examples write *.sha256; downloaded CI artifacts)
 *.sha256
-ci-artifacts/
+/ci-artifacts/
 
 # npm pack output
 *.tgz
