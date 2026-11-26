@@ -1,0 +1,6 @@
+.modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: flex; align-items: center; justify-content: center; z-index: 40; }
+.modal { background: var(--fb-surface); border-radius: var(--fb-radius); width: min(520px, 92vw); padding: 20px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25); }
+.modal h2 { margin: 0 0 12px; font-size: 18px; }
+.modal .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.modal .field label { font-size: 13px; color: var(--fb-muted); }
+.modal .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }

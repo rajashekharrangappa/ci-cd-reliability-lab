@@ -1,0 +1,64 @@
+/* Design tokens and element defaults. Must load before everything else. */
+:root {
+  --fb-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fb-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --fb-bg: #f8fafc;
+  --fb-surface: #ffffff;
+  --fb-border: #e2e8f0;
+  --fb-text: #0f172a;
+  --fb-muted: #64748b;
+  --fb-primary: #1e40af;
+  --fb-primary-contrast: #ffffff;
+  --fb-accent: #ea580c;
+  --fb-danger: #b91c1c;
+  --fb-success: #15803d;
+  --fb-warning: #b45309;
+  --fb-radius: 8px;
+  --fb-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.1);
+  --fb-space: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--fb-font);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--fb-text);
+  background: var(--fb-bg);
+}
+
+a { color: var(--fb-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--fb-border);
+  border-radius: var(--fb-radius);
+  background: var(--fb-surface);
+  padding: 6px 12px;
+}
+
+button.primary {
+  background: var(--fb-primary);
+  border-color: var(--fb-primary);
+  color: var(--fb-primary-contrast);
+}
+
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+input, select, textarea {
+  font: inherit;
+  border: 1px solid var(--fb-border);
+  border-radius: var(--fb-radius);
+  padding: 6px 8px;
+  background: var(--fb-surface);
+}
+
+.icon { width: 16px; height: 16px; vertical-align: -3px; }
+.muted { color: var(--fb-muted); }
+.loading { color: var(--fb-muted); padding: var(--fb-space); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

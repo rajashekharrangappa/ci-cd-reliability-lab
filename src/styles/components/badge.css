@@ -1,0 +1,20 @@
+.badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  background: var(--fb-bg);
+  color: var(--fb-muted);
+  border: 1px solid var(--fb-border);
+}
+.badge--open { color: var(--fb-primary); border-color: currentColor; }
+.badge--assigned { color: #7c3aed; border-color: currentColor; }
+.badge--in_progress { color: var(--fb-warning); border-color: currentColor; }
+.badge--completed { color: var(--fb-success); border-color: currentColor; }
+.badge--cancelled { color: var(--fb-muted); text-decoration: line-through; }
+.badge--urgent { background: var(--fb-danger); color: #fff; border-color: var(--fb-danger); }
+.badge--high { color: var(--fb-danger); border-color: currentColor; }
+.badge--medium { color: var(--fb-warning); }
+.badge--low { color: var(--fb-muted); }

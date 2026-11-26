@@ -1,0 +1,11 @@
+.dashboard__hero {
+  background: url("../../assets/images/hero-dispatch.png") center / cover no-repeat;
+  color: #fff;
+  border-radius: var(--fb-radius);
+  padding: 28px 24px;
+  margin-bottom: var(--fb-space);
+}
+.dashboard__hero h1 { margin: 0 0 4px; font-size: 24px; }
+.dashboard__hero p { margin: 0; opacity: 0.85; }
+.dashboard__regions { list-style: none; margin: 0; padding: 0; }
+.dashboard__regions li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--fb-border); }

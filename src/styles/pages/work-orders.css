@@ -1,0 +1,6 @@
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.filters input[type="search"] { min-width: 220px; }
+.filters .filters__count { margin-left: auto; color: var(--fb-muted); font-size: 13px; }
+.work-orders__actions { display: flex; gap: 4px; }
+.work-orders__actions button { padding: 2px 8px; font-size: 12px; }
+.work-orders__site { color: var(--fb-muted); font-size: 12px; display: block; }

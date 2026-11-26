@@ -1,0 +1,33 @@
+{
+  "name": "fieldbook",
+  "version": "1.4.2",
+  "private": true,
+  "description": "Fieldbook - field service work-order console (API server + bundled web client)",
+  "main": "server/index.js",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node scripts/build.js --no-minify && node server/index.js",
+    "build": "node scripts/build.js",
+    "package": "node scripts/package.js",
+    "release": "npm run build && npm run package",
+    "test": "node scripts/run-tests.js unit",
+    "test:repro": "node scripts/run-tests.js repro",
+    "test:all": "node scripts/run-tests.js all",
+    "checksums": "node scripts/checksums.js",
+    "repro:check": "node scripts/repro-check.js",
+    "diff:builds": "node scripts/diff-builds.js",
+    "deps:report": "node scripts/deps-report.js",
+    "clean": "node scripts/clean.js"
+  },
+  "dependencies": {
+    "mime-types": "2.1.35"
+  },
+  "devDependencies": {
+    "picocolors": "1.0.0",
+    "terser": "5.31.6"
+  }
+}

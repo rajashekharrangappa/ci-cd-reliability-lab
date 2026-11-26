@@ -1,0 +1,13 @@
+.toasts { position: fixed; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 50; }
+.toast {
+  min-width: 240px;
+  padding: 10px 14px;
+  border-radius: var(--fb-radius);
+  background: var(--fb-text);
+  color: #fff;
+  box-shadow: var(--fb-shadow);
+  animation: toast-in 160ms ease-out;
+}
+.toast--error { background: var(--fb-danger); }
+.toast--success { background: var(--fb-success); }
+@keyframes toast-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }

@@ -1,0 +1,60 @@
+[
+  {
+    "id": "T-101",
+    "name": "Amara Okafor",
+    "region": "north",
+    "skills": [
+      "hvac",
+      "electrical"
+    ],
+    "shift": "day"
+  },
+  {
+    "id": "T-102",
+    "name": "Diego Ramirez",
+    "region": "north",
+    "skills": [
+      "plumbing"
+    ],
+    "shift": "day"
+  },
+  {
+    "id": "T-103",
+    "name": "Priya Nair",
+    "region": "central",
+    "skills": [
+      "electrical",
+      "controls"
+    ],
+    "shift": "day"
+  },
+  {
+    "id": "T-104",
+    "name": "Jonas Becker",
+    "region": "central",
+    "skills": [
+      "hvac",
+      "refrigeration"
+    ],
+    "shift": "night"
+  },
+  {
+    "id": "T-105",
+    "name": "Mei Chen",
+    "region": "south",
+    "skills": [
+      "plumbing",
+      "hvac"
+    ],
+    "shift": "day"
+  },
+  {
+    "id": "T-106",
+    "name": "Samuel Mensah",
+    "region": "south",
+    "skills": [
+      "electrical"
+    ],
+    "shift": "night"
+  }
+]

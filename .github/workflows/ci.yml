@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'release/**']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18.x, 20.x]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - run: npm ci
+
+      - run: npm test
+
+  build:
+    name: Build & package
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build client
+        run: npm run build
+
+      - name: Package release
+        run: npm run package
+
+      - name: Publish checksums to job summary
+        run: |
+          echo '### Release checksums' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          head -n 1 release/SHA256SUMS >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat release/SHA256SUMS
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fieldbook-release-${{ github.sha }}
+          path: release/
+          retention-days: 14
+
+  reproducibility:
+    # Added while investigating checksum mismatches on 1.4.1 (see
+    # docs/incidents/). Non-blocking until the build is reproducible.
+    name: Reproducibility (${{ matrix.os }})
+    needs: test
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - run: npm ci
+
+      - name: Build and package three times, compare SHA-256
+        run: npm run repro:check -- --runs 3 --package
+
+      - name: Reproducibility test suite
+        if: always()
+        run: npm run test:repro
+
+      - name: Checksums of last run
+        if: always()
+        run: node scripts/checksums.js .repro/run-1/release
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: repro-${{ matrix.os }}-${{ github.sha }}
+          path: .repro/
+          retention-days: 7

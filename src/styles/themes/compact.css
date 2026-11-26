@@ -1,0 +1,5 @@
+/* Compact density overrides. Applied via <html data-density="compact">. */
+[data-density="compact"] { --fb-space: 10px; }
+[data-density="compact"] .table th,
+[data-density="compact"] .table td { padding: 4px 8px; }
+[data-density="compact"] .shell__main { padding: 12px; }

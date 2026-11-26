@@ -1,0 +1,50 @@
+[
+  {
+    "id": "S-01",
+    "name": "Harbor Distribution Center",
+    "region": "north",
+    "address": "12 Quay Rd"
+  },
+  {
+    "id": "S-02",
+    "name": "Riverside Medical Annex",
+    "region": "north",
+    "address": "400 River St"
+  },
+  {
+    "id": "S-03",
+    "name": "Central Library",
+    "region": "central",
+    "address": "1 Civic Plaza"
+  },
+  {
+    "id": "S-04",
+    "name": "Elm Street Offices",
+    "region": "central",
+    "address": "88 Elm St"
+  },
+  {
+    "id": "S-05",
+    "name": "Westgate Cold Storage",
+    "region": "central",
+    "address": "7 Westgate Ind. Est."
+  },
+  {
+    "id": "S-06",
+    "name": "Southpoint Mall",
+    "region": "south",
+    "address": "2200 Southpoint Blvd"
+  },
+  {
+    "id": "S-07",
+    "name": "Lakeside School",
+    "region": "south",
+    "address": "15 Lakeside Dr"
+  },
+  {
+    "id": "S-08",
+    "name": "Airport Hangar 3",
+    "region": "south",
+    "address": "Hangar 3, Cargo Rd"
+  }
+]

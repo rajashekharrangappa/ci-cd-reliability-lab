@@ -1,0 +1,9 @@
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th, .table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--fb-border); }
+.table th { font-weight: 600; color: var(--fb-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+.table th[data-sortable] { cursor: pointer; user-select: none; }
+.table th[aria-sort="ascending"]::after { content: " \2191"; }
+.table th[aria-sort="descending"]::after { content: " \2193"; }
+.table tbody tr:hover { background: var(--fb-bg); }
+.table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.table .row--overdue td:first-child { box-shadow: inset 3px 0 0 var(--fb-danger); }

@@ -1,0 +1,7 @@
+.technicians { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--fb-space); }
+.technician { display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: start; }
+.technician__avatar { width: 48px; height: 48px; border-radius: 50%; background: url("../../assets/images/avatar-placeholder.png") center / cover; }
+.technician__name { font-weight: 600; margin: 0; }
+.technician__meta { font-size: 13px; color: var(--fb-muted); margin: 0 0 8px; }
+.technician__load { font-size: 13px; }
+.technician .sparkline { color: var(--fb-accent); }

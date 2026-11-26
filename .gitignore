@@ -1,0 +1,27 @@
+node_modules/
+dist/
+release/
+.repro/
+.build-trace/
+*.log
+.DS_Store
+coverage/
+
+# Local environment and credentials (none exist today; keep it that way)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local comparison output (README examples write *.sha256; downloaded CI artifacts)
+*.sha256
+ci-artifacts/
+
+# npm pack output
+*.tgz
+
+# Editor and local tooling settings
+.vscode/
+.idea/
+.claude/settings.local.json
