@@ -72,6 +72,6 @@ Archive metadata follows a fixed policy so the archive depends only on file cont
 | Suite | Location | Runs in CI | Notes |
 | --- | --- | --- | --- |
 | unit | `test/server`, `test/client`, `test/build` | yes, gating | includes a smoke test that runs the built bundles in a `vm` context |
-| reproducibility | `test/repro` | yes, non-blocking (Ubuntu and macOS) | passes locally; stays non-blocking until Ubuntu and macOS results match; see README |
+| reproducibility | `test/repro` | yes, non-blocking (Ubuntu and macOS) | passes locally and on both CI runners. Ubuntu and macOS artifacts matched for commit `ae803cb` (see README, "Verified environment") |
 
 `scripts/run-tests.js` expands suites into explicit file lists for `node --test`. It does this so that Node 18, 20 and 22+ all behave the same way.

@@ -10,7 +10,7 @@ Releases are `.tar.gz` archives of the built client, published with a `SHA256SUM
 > **Reproducibility status:** the causes of the 1.4.1 checksum mismatch have been fixed in 1.4.2 (unreleased).
 >
 > - **Same machine:** repeated builds and release archives from the same commit are byte-identical. This was verified locally with `npm run repro:check` and `npm run test:repro`.
-> - **Ubuntu vs macOS:** not yet confirmed. It is being checked on GitHub Actions runners.
+> - **Ubuntu vs macOS:** confirmed in CI for commit `ae803cb`. Ubuntu x64 and macOS arm64 runners, both on Node 20.20.2, produced byte-identical release archives. This covers the tested environment only; see [Verified environment](#verified-environment).
 >
 > See [Reproducibility](#reproducibility) and the [incident notes](docs/incidents/2026-10-28-release-1.4.1-checksum-mismatch.md).
 
@@ -153,7 +153,7 @@ SOURCE_DATE_EPOCH=1767225600 npm run build     # set the source date (default: c
 
 Jobs that produce artifacts use the Node.js version in `.nvmrc`. Every job installs dependencies with `npm ci`, and npm's download cache is keyed on `package-lock.json`.
 
-The `reproducibility` job runs `npm run repro:check -- --runs 3 --package` and `npm run test:repro`, and uploads `.repro/` (all builds plus `report.json`) as an artifact. It is marked `continue-on-error` and does not block merges. It will stay non-blocking until the Ubuntu and macOS results have been compared and match.
+The `reproducibility` job runs `npm run repro:check -- --runs 3 --package` and `npm run test:repro`, and uploads `.repro/` (all builds plus `report.json`) as an artifact. It is marked `continue-on-error` and does not block merges. It is still non-blocking. Ubuntu and macOS results matched for commit `ae803cb`, and making the job blocking is a separate decision. Each job compares only its own three builds. The Ubuntu vs macOS comparison is a manual step (see [Verify in CI](#verify-in-ci)).
 
 ## Reproducibility
 
@@ -170,7 +170,40 @@ Two builds of the same commit, with the same toolchain, should produce byte-iden
 What has been verified:
 
 - **On one machine:** repeated build + package runs give identical `dist/`, archive, `SHA256SUMS` and `release.json`.
-- **Across machines** (Ubuntu and macOS CI runners, or a CI artifact against a local build): not yet. Use the steps in [Verify in CI](#verify-in-ci).
+- **Across operating systems:** confirmed for commit `ae803cb` on GitHub-hosted Ubuntu and macOS runners. See below.
+- **A CI artifact against a local build:** not verified.
+
+### Verified environment
+
+Commit `ae803cbc6112907d62b44084fecbdcc821077f42`, CI runs [45815485173](https://github.com/rajashekharrangappa/ci-cd-reliability-lab/actions/runs/45815485173) (push) and [45816013710](https://github.com/rajashekharrangappa/ci-cd-reliability-lab/actions/runs/45816013710) (manual), 2026-11-26:
+
+| | Ubuntu | macOS |
+| --- | --- | --- |
+| Runner label | `ubuntu-latest` | `macos-latest` |
+| Runner image / CPU | `ubuntu-26.04`, x64 | `macos-26-arm64`, arm64 |
+| Node.js (from `.nvmrc` `20`) | v20.20.2 | v20.20.2 |
+| Dependencies (`npm ci`) | terser 5.31.6, mime-types 2.1.35, picocolors 1.0.0 | same |
+
+14 packaged builds were compared: in each run, 3 on Ubuntu, 3 on macOS and 1 in the `build` job. All 14 produced:
+
+| File | SHA-256 |
+| --- | --- |
+| `fieldbook-1.4.2.tar.gz` | `538af27fd5d4e42477f177d641bfdcbb91030c30fcddd103a4cd48ce945d914c` |
+| `SHA256SUMS` | `41f0de755175d14f796ffc538345111241adf0818d8e9bf2ea1db78784279485` |
+| `release.json` | `757915a25b3faad06cf49df349a619f115014ad173455ae2d132369a4b4a89d5` |
+
+The per-file checksums of all 24 `dist/` files were also identical between Ubuntu and macOS. The `build` job artifacts from the two runs are byte-identical.
+
+The comparison used the checksums printed in the job logs and the `build` job artifacts. The `repro-<os>-<sha>` artifacts were not uploaded for these runs: `upload-artifact` skips the hidden `.repro/` directory by default. That is fixed in the next commit with `include-hidden-files: true`.
+
+**Limitations:**
+
+- **Commit:** checksums belong to one commit. The commit hash and source date are embedded in the build, so every commit has different checksums. Later commits need their own comparison.
+- **Environments:** only the two runner images above were tested. Windows, other Linux distributions and Intel macOS were not.
+- **Node version:** only Node 20.20.2 was tested. `.nvmrc` pins only the major version, and `build-info.json` records the exact Node version. A runner that resolves a different 20.x release produces a different archive.
+- **Local builds:** these do not match CI unless built from a clean checkout of the same commit with the same Node version. Builds with a different Node version, without git, or from a modified working tree record different metadata.
+- **Release workflow:** `release.yml` has not been run. Equality between CI and Release workflow archives has not been verified.
+- **Node 18:** it runs only the unit tests. Artifacts are built with the `.nvmrc` version only.
 
 A local build does not match a CI build of the same commit unless it is built from a clean clone of that commit with the Node version in `.nvmrc`. `build-info.json` records the commit, its date and the Node version, and those are part of the archive.
 
@@ -247,7 +280,7 @@ node --test test/repro/chunk-naming.test.js
 ### Verify in CI
 
 - **Same OS, two runs:** run the **CI** workflow manually (`workflow_dispatch`) twice on the same commit, download the two `fieldbook-release-<sha>` artifacts and compare their `SHA256SUMS`. Start the second run only after the first has finished, because CI cancels an in-progress run when a new one starts on the same branch.
-- **Ubuntu vs macOS:** download the `repro-ubuntu-latest-<sha>` and `repro-macos-latest-<sha>` artifacts from one run, compare `run-1/release/SHA256SUMS`, and run `node scripts/diff-builds.js` on the two `run-1/dist` directories. If they differ, check `build.node` in each `release.json` first. `.nvmrc` pins only the major version, so the runners may use different Node 20.x patch releases.
+- **Ubuntu vs macOS:** download the `repro-ubuntu-latest-<sha>` and `repro-macos-latest-<sha>` artifacts from one run (`gh run download <run-id> -n repro-<os>-<sha>`), compare `run-1/release/SHA256SUMS`, and run `node scripts/diff-builds.js` on the two `run-1/dist` directories. The `Checksums of last run` step in each job also prints the release checksums. If they differ, check `build.node` in each `release.json` first. `.nvmrc` pins only the major version, so the runners may use different Node 20.x patch releases.
 - **CI vs Release:** compare a `build` job artifact with the archive from a Release workflow run for the same commit.
 
 ## Running the server

@@ -105,4 +105,7 @@ jobs:
         with:
           name: repro-${{ matrix.os }}-${{ github.sha }}
           path: .repro/
+          # .repro/ is a dot-directory; upload-artifact@v4 skips hidden files
+          # unless told otherwise.
+          include-hidden-files: true
           retention-days: 7

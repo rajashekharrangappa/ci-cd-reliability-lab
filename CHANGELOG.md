@@ -20,6 +20,8 @@
   - `FIELDBOOK_GZIP_LEVEL` is removed.
 - Dependencies: exact versions in `package.json`, matching the lockfile (mime-types 2.1.35, terser 5.31.6, picocolors 1.0.0).
 - CI: every job installs with `npm ci`. Artifact jobs use the Node version in `.nvmrc`. npm cache is keyed on `package-lock.json`.
+- CI: `reproducibility` job artifacts now include the hidden `.repro/` directory (`include-hidden-files: true`). Before this they were never uploaded.
+- Verified: Ubuntu x64 and macOS arm64 runners produce byte-identical release archives for commit `ae803cb` (Node 20.20.2). See README, "Verified environment".
 
 ## 1.4.1 (2026-10-27)
 

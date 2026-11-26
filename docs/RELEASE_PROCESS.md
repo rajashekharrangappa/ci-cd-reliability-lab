@@ -16,11 +16,11 @@ _Last reviewed: 2026-09 (before the 1.4.1 incident)._
 
 Run the **Release** workflow manually (`workflow_dispatch`) with `ref` set to the tag. Manual runs upload the result as a workflow artifact instead of publishing.
 
-> Rebuilds are expected to be identical to the published release. 1.4.1 was not reproducible; the causes are fixed in 1.4.2. Same-machine rebuilds are verified identical. Ubuntu and macOS runners have not yet been compared. See `docs/incidents/2026-10-28-release-1.4.1-checksum-mismatch.md`.
+> Rebuilds are expected to be identical to the published release. 1.4.1 was not reproducible; the causes are fixed in 1.4.2. Same-machine rebuilds are verified identical. Ubuntu x64 and macOS arm64 CI runners (Node 20.20.2) produced identical archives for commit `ae803cb`; see the README section "Verified environment" for scope and limitations. The Release workflow itself has not yet been compared with CI. See `docs/incidents/2026-10-28-release-1.4.1-checksum-mismatch.md`.
 
 ## Archive metadata policy
 
-`npm run package` (`tools/release/package.js`) builds the archive only from the contents of `dist/` and its `build-info.json`. Nothing from the machine doing the packaging goes into it. Packaging the same `dist/` again gives a byte-identical archive, even as a different user, under a different umask, or after file modification times change. All of that was verified on one machine. Whether gzip output also matches across operating systems and CPU types (Ubuntu x64 and macOS arm64 runners) is still to be confirmed in CI.
+`npm run package` (`tools/release/package.js`) builds the archive only from the contents of `dist/` and its `build-info.json`. Nothing from the machine doing the packaging goes into it. Packaging the same `dist/` again gives a byte-identical archive, even as a different user, under a different umask, or after file modification times change. All of that was verified on one machine. For commit `ae803cb`, archives (including gzip output) were also byte-identical between Ubuntu x64 and macOS arm64 GitHub-hosted runners on Node 20.20.2. Other Node versions, zlib builds and platforms have not been tested.
 
 | Field | Value |
 | --- | --- |
